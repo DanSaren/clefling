@@ -14,11 +14,11 @@ fn open_link(url: String) -> Result<(), String> {
 }
 
 fn main() {
-    // WebKitGTK shows an empty window with NVIDIA's own driver unless this path is off.
+    // Clefling draws a few flat shapes. WebKitGTK's GPU path costs about 170 MB more
+    // on machines without a graphics card, and shows an empty window with some NVIDIA
+    // drivers, so it stays off unless somebody asks for it.
     #[cfg(target_os = "linux")]
-    if std::path::Path::new("/proc/driver/nvidia").exists()
-        && std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none()
-    {
+    if std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none() {
         std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
     }
 
