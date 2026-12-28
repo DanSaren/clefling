@@ -124,3 +124,11 @@ test('hairpins and ties go on in the next system', () => {
   assert.equal(count(three.markup, 'class="hairpin"'), 3);
   assert.equal(count(three.markup, 'class="tie"'), 2);
 });
+
+test('ornaments use the neighbouring notes of the key', () => {
+  const midis = (text: string, key = 0) => [...new Set(perform(score(text, { key }), 60).notes.map((n) => n.midi))].sort();
+  assert.deepEqual(midis('B4:h(trill)'), [71, 72]); // B and C
+  assert.deepEqual(midis('B4:h(trill)', 2), [71, 73]); // B and C sharp in D major
+  assert.deepEqual(midis('C5:h(mordent)'), [71, 72]);
+  assert.deepEqual(midis('G4:h(turn)'), [65, 67, 69]);
+});

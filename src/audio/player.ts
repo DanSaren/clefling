@@ -1,6 +1,7 @@
 import type { Mark, Measure, Score, ScoreEvent } from '../engraving/score.ts';
 import { TICKS_PER_QUARTER, ticks } from '../theory/duration.ts';
-import { midi } from '../theory/pitch.ts';
+import { type Fifths, keyAlter } from '../theory/key.ts';
+import { diatonic, fromDiatonic, midi, type Pitch } from '../theory/pitch.ts';
 import { outputLatency, playNote, startClock } from './engine.ts';
 
 /** One sounding note, timed in seconds from the start. */
@@ -56,7 +57,7 @@ export function perform(score: Score, bpm: number, order?: readonly number[]): P
           }
           if (event.tie) held.set(key, notes.length);
           const velocity = Math.min(1, (levels.level[i] as number) * accent);
-          notes.push(...ornament(marks, { time, length: written * stretch * short, midi: key, velocity }));
+          notes.push(...ornament(marks, { time, length: written * stretch * short, midi: key, velocity }, neighbours(p, score.key ?? 0)));
         }
       }
       time += written * stretch + (marks.includes('caesura') ? 0.5 : marks.includes('breath') ? 0.18 : 0);
@@ -98,8 +99,16 @@ function loudness(events: readonly ScoreEvent[]): { level: number[]; octave: boo
   return { level: out, octave: octaves };
 }
 
-/** Ornaments use the white-key neighbours by default, two semitones away. */
-function ornament(marks: readonly Mark[], note: Sounding): Sounding[] {
+/** Half steps to the next note above and below, as the key has them: B is followed by C, not C sharp. */
+function neighbours(p: Pitch, key: Fifths): readonly [up: number, down: number] {
+  const at = (by: number): number => {
+    const next = fromDiatonic(diatonic(p) + by);
+    return midi({ ...next, alter: keyAlter(key, next.letter) }) - midi(p);
+  };
+  return [at(1), at(-1)];
+}
+
+function ornament(marks: readonly Mark[], note: Sounding, [up, down]: readonly [number, number]): Sounding[] {
   const quick = 0.075;
   const play = (offsets: readonly number[], rest = true): Sounding[] => {
     const out = offsets.map((o, i) => ({ ...note, midi: note.midi + o, time: note.time + i * quick, length: quick * 1.1 }));
@@ -110,13 +119,13 @@ function ornament(marks: readonly Mark[], note: Sounding): Sounding[] {
   if (marks.includes('trill')) {
     const count = Math.max(4, Math.floor(note.length / quick / 2) * 2);
     return play(
-      Array.from({ length: count }, (_, i) => (i % 2 ? 0 : 2)),
+      Array.from({ length: count }, (_, i) => (i % 2 ? 0 : up)),
       false,
     );
   }
-  if (marks.includes('mordent')) return play([0, -2]);
-  if (marks.includes('shortTrill')) return play([0, 2]);
-  if (marks.includes('turn')) return play([2, 0, -2]);
+  if (marks.includes('mordent')) return play([0, down]);
+  if (marks.includes('shortTrill')) return play([0, up]);
+  if (marks.includes('turn')) return play([up, 0, down]);
   return [note];
 }
 

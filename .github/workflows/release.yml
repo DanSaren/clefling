@@ -37,20 +37,28 @@ jobs:
           cp deb/*.deb "$GITHUB_WORKSPACE/out/Clefling-linux-amd64.deb"
           cp rpm/*.rpm "$GITHUB_WORKSPACE/out/Clefling-linux-x86_64.rpm"
       - name: Start it once
+        # A living process proves little: wait until something is really drawn.
         run: |
           chmod +x out/*.AppImage
           xvfb-run -s '-screen 0 1280x900x24' sh -c '
-            out/Clefling-linux-x86_64.AppImage --appimage-extract-and-run & app=$!
-            sleep 15
-            import -window root linux.png
-            kill -0 $app
-            kill $app'
+            out/Clefling-linux-x86_64.AppImage --appimage-extract-and-run > app.log 2>&1 & app=$!
+            for i in $(seq 45); do
+              sleep 2
+              import -window root linux.png
+              colours=$(identify -format %k linux.png)
+              [ "$colours" -gt 100 ] && break
+            done
+            echo "$colours colours after $((i * 2)) s"
+            cat app.log
+            kill -0 $app && kill $app
+            [ "$colours" -gt 100 ]'
       - uses: actions/upload-artifact@v7
         with:
           name: linux
           path: out/*
           if-no-files-found: error
       - uses: actions/upload-artifact@v7
+        if: always()
         with:
           name: picture-linux
           path: linux.png
