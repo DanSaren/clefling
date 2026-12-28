@@ -32,7 +32,13 @@ export async function serve(pages: Record<string, string> = {}): Promise<{ url: 
     }
   });
   await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
-  return { url: `http://127.0.0.1:${(server.address() as AddressInfo).port}/`, close: () => server.close() };
+  return {
+    url: `http://127.0.0.1:${(server.address() as AddressInfo).port}/`,
+    close: () => {
+      server.close();
+      server.closeAllConnections();
+    },
+  };
 }
 
 const BROWSERS = ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/firefox'];

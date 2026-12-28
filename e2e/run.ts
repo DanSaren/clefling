@@ -225,6 +225,25 @@ const embedding: Part = async (browser, url) => {
   return 'names, frame, theme and result event';
 };
 
+/** After one visit, the site opens with its server gone. */
+const offline: Part = async (browser) => {
+  const site = await serve();
+  const { page } = await open(browser, `${site.url}music/`);
+  const ready = await page.evaluate(async () => {
+    const wait = (ms: number) => new Promise<false>((done) => setTimeout(() => done(false), ms));
+    const started = await Promise.race([navigator.serviceWorker.ready.then(() => true), wait(8000)]);
+    await wait(300);
+    return started;
+  });
+  assert.ok(ready, 'the service worker did not start');
+  site.close();
+  await assert.rejects(fetch(site.url));
+  await page.goto('about:blank');
+  await page.goto(`${site.url}music/?theme=dark#/signs/coda`);
+  assert.equal(await page.$eval('.sign-detail h2', (el) => el.textContent), 'Coda');
+  return 'opened without a server';
+};
+
 const PARTS: Record<string, Part> = {
   // One part per chapter: treble, bass, values ...
   ...Object.fromEntries(CHAPTERS.map((c) => [c.id, sweep(c)])),
@@ -233,6 +252,7 @@ const PARTS: Record<string, Part> = {
   tapping,
   pages,
   embedding,
+  offline,
 };
 
 const chosen = process.argv.slice(2);

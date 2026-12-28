@@ -1,4 +1,4 @@
-// Service worker. __CACHE__ and __FILES__ are filled in by vite.config.ts.
+// Service worker. vite.config.ts fills in the two constants.
 const CACHE = '__CACHE__';
 const FILES = __FILES__;
 
