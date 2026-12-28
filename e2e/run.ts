@@ -59,6 +59,7 @@ const byHand: Part = async (browser, url) => {
     }
     if (await page.$('.letters')) {
       // Name the lit note from its height on the staff.
+      await page.waitForSelector('.tone-accent.event path');
       const letter = await page.evaluate(() => {
         const lines = [...document.querySelectorAll('.staff-lines rect')].map((l) => l.getBoundingClientRect().top);
         const space = ((lines[4] as number) - (lines[0] as number)) / 4;

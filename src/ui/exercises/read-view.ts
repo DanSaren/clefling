@@ -12,7 +12,7 @@ import type { ExerciseHost, ExerciseView } from './host.ts';
 export function mountRead(q: ReadQuestion, host: ExerciseHost): ExerciseView {
   let at = 0;
   let tries = 0;
-  const signs = q.accidentals || q.key ? accidentalTray({ optional: true }) : null;
+  const signs = q.accidentals || q.key ? accidentalTray({ optional: true, lettersTaken: true }) : null;
 
   const score = (): Score =>
     row(
@@ -35,7 +35,10 @@ export function mountRead(q: ReadQuestion, host: ExerciseHost): ExerciseView {
     return h('button', { type: 'button', class: 'letter', onclick: () => answer(letter) }, letterName(letter));
   });
   host.tools.append(h('div', { class: 'letters', role: 'group', 'aria-label': 'Note names' }, keys));
-  if (signs) host.tools.append(signs.el);
+  if (signs) {
+    host.tools.append(signs.el);
+    host.say('For a sharp or flat, pick the sign first, then the letter.');
+  }
   host.scope.on(window, 'keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const sign = e.key === '#' || e.key === '+' || e.key === '-';

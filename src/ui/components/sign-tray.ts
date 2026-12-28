@@ -9,9 +9,16 @@ const ITEMS: readonly Omit<TrayItem<Alter>, 'picture'>[] = [
   { value: 0, label: 'Natural', keys: ['n'] },
 ];
 
-export function accidentalTray(options: { natural?: boolean; optional?: boolean; onChange?: () => void }): Tray<Alter> {
+export function accidentalTray(options: {
+  natural?: boolean;
+  optional?: boolean;
+  /** Letters are answers here, so only # and - pick a sign. */
+  lettersTaken?: boolean;
+  onChange?: () => void;
+}): Tray<Alter> {
   const items = ITEMS.filter((i) => i.value !== 0 || options.natural).map((i) => ({
     ...i,
+    keys: i.keys?.filter((k) => !options.lettersTaken || !/[a-z]/.test(k)),
     picture: glyphPicture(ACCIDENTAL_GLYPH[i.value], 11),
   }));
   return createTray('Accidentals', items, options);

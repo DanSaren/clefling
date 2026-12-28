@@ -21,6 +21,7 @@ export async function serve(pages: Record<string, string> = {}): Promise<{ url: 
   const root = fileURLToPath(new URL('../dist/', import.meta.url));
   const server = createServer(async (request, response) => {
     const path = decodeURIComponent(new URL(request.url ?? '/', 'http://x').pathname);
+    if (path === '/favicon.ico') return void response.writeHead(204).end();
     if (pages[path]) return void response.setHeader('content-type', 'text/html').end(pages[path]);
     const file = join(root, normalize(path.replace('/music/', '/')).replace(/^\/$/, 'index.html'));
     try {

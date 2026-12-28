@@ -67,6 +67,8 @@ export function mountPlace(q: PlaceQuestion, host: ExerciseHost): ExerciseView {
   host.sheet.append(staff.el);
   if (values) host.tools.append(values.el);
   if (signs) host.tools.append(signs.el);
+  if (free) host.say('Pick a value from the tray, then place it.');
+  else if (signs && !q.key) host.say('For a sharp or flat, pick the sign first, then place the note.');
   host.scope.on(window, 'keydown', (e) => {
     if (!finished && !e.ctrlKey && !e.metaKey && !e.altKey) void (values?.key(e) || signs?.key(e));
   });
