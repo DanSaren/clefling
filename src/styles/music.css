@@ -1,0 +1,258 @@
+.staff svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: var(--ink);
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.staff-input svg {
+  cursor: crosshair;
+  /* Dragging adjusts the note instead of scrolling the page. */
+  touch-action: none;
+}
+.staff-picture svg,
+.glyph svg {
+  display: block;
+  fill: currentColor;
+  overflow: visible;
+}
+.staff-picture,
+.glyph {
+  display: inline-block;
+}
+.staff-picture svg {
+  max-width: 100%;
+  height: auto;
+}
+.staff-lines rect,
+.ledger {
+  fill: var(--staff-line);
+}
+.tie,
+.slur,
+.beam {
+  stroke: none;
+}
+.hairpin,
+.octave-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.octave-line {
+  stroke-dasharray: 6 4;
+}
+
+.tone-good {
+  fill: var(--verdigris);
+}
+.tone-bad {
+  fill: var(--vermilion);
+}
+.tone-dim {
+  fill: var(--ink-2);
+  opacity: 0.45;
+}
+.tone-accent {
+  fill: var(--lapis);
+}
+.tone-ghost {
+  fill: var(--lapis);
+  opacity: 0.55;
+}
+
+svg text {
+  font-family: var(--text);
+  font-weight: 700;
+}
+.note-label {
+  font-size: 21px;
+  text-anchor: middle;
+}
+.note-detail {
+  font-size: 12.5px;
+  font-weight: 400;
+  text-anchor: middle;
+  fill: var(--ink-2);
+}
+.direction {
+  font-size: 17px;
+}
+.direction.end {
+  text-anchor: end;
+}
+.volta {
+  font-size: 13px;
+}
+.landmark circle {
+  fill: var(--lapis-wash);
+}
+.landmark-text {
+  font-size: 12px;
+  text-anchor: middle;
+  fill: var(--lapis);
+}
+
+.slot {
+  fill: var(--ink);
+  opacity: 0.045;
+}
+.slot.active {
+  fill: var(--lapis);
+  opacity: 0.12;
+}
+.target {
+  fill: var(--gold);
+  fill-opacity: 0.3;
+  stroke: var(--gold);
+  stroke-width: 1.6;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: beckon 1.1s ease-in-out infinite;
+}
+@keyframes beckon {
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+.event {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.event.land {
+  animation: land 0.32s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes land {
+  from {
+    transform: translateY(-10px) scale(1.12);
+    opacity: 0.4;
+  }
+}
+.event.shake {
+  animation: shake 0.36s ease-out;
+}
+.event.sounding {
+  fill: var(--gold);
+  opacity: 1;
+  animation: sound 0.3s ease-out;
+}
+@keyframes sound {
+  40% {
+    transform: translateY(-3px);
+  }
+}
+
+/* The clefling */
+.mascot {
+  width: 76px;
+  flex: none;
+}
+.mascot svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.cl-shadow {
+  fill: var(--ink);
+  opacity: 0.12;
+}
+.cl-ink {
+  fill: var(--mascot, var(--lapis));
+}
+.cl-curl {
+  fill: none;
+  stroke: var(--mascot, var(--lapis));
+  stroke-width: 4.6;
+  stroke-linecap: round;
+}
+.cl-shine {
+  fill: #fff;
+  opacity: 0.35;
+}
+.cl-eyes-open > circle {
+  fill: #fff;
+}
+.cl-pupils circle {
+  fill: #11172a;
+}
+.cl-eyes-happy,
+.cl-smile {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.cl-o {
+  fill: #fff;
+}
+:root[data-theme="dark"] .cl-eyes-happy,
+:root[data-theme="dark"] .cl-smile {
+  stroke: #11172a;
+}
+:root[data-theme="dark"] .cl-o {
+  fill: #11172a;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] .cl-eyes-happy,
+  :root[data-theme="auto"] .cl-smile {
+    stroke: #11172a;
+  }
+  :root[data-theme="auto"] .cl-o {
+    fill: #11172a;
+  }
+}
+.cl-eyes-happy,
+.cl-o {
+  display: none;
+}
+.cl-body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.mascot[data-mood="happy"] .cl-eyes-happy,
+.mascot[data-mood="proud"] .cl-eyes-happy,
+.mascot[data-mood="oops"] .cl-o {
+  display: inline;
+}
+.mascot[data-mood="happy"] .cl-eyes-open,
+.mascot[data-mood="proud"] .cl-eyes-open,
+.mascot[data-mood="oops"] .cl-smile {
+  display: none;
+}
+.mascot[data-mood="happy"] .cl-body {
+  animation: hop 0.45s ease-out;
+}
+.mascot[data-mood="proud"] .cl-body {
+  animation: hop 0.45s ease-out 2;
+}
+.mascot[data-mood="oops"] .cl-body {
+  animation: wobble 0.5s ease-in-out;
+}
+.mascot[data-mood="think"] .cl-pupils {
+  transform: translate(1px, -2px);
+}
+.cl-pupils {
+  transition: transform 0.2s;
+}
+@keyframes hop {
+  0% {
+    transform: scale(1.08, 0.9);
+  }
+  45% {
+    transform: translateY(-9px) scale(0.95, 1.07);
+  }
+  85% {
+    transform: scale(1.06, 0.94);
+  }
+}
+@keyframes wobble {
+  25% {
+    transform: rotate(-7deg);
+  }
+  65% {
+    transform: rotate(6deg);
+  }
+}

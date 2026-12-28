@@ -1,0 +1,391 @@
+.lesson {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-width: 1040px;
+  margin-inline: auto;
+  padding: 10px var(--gutter);
+}
+.lesson-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+}
+/* Progress is counted in bars. */
+.measures {
+  flex: 1;
+  display: flex;
+  height: 14px;
+  background: repeating-linear-gradient(var(--staff-line) 0 1px, transparent 1px 3.25px);
+  border-inline: 2px solid var(--staff-line);
+}
+.measures i {
+  flex: 1;
+  border-right: 2px solid var(--staff-line);
+  background: var(--verdigris);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease-out;
+}
+.measures i:last-child {
+  border: 0;
+}
+.measures i.done {
+  transform: none;
+}
+.measures i.now {
+  background: var(--lapis);
+  transform: scaleX(0.18);
+}
+.combo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.combo .icon {
+  color: var(--vermilion);
+}
+.lesson-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding-block: 14px;
+}
+.prompt {
+  font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.15rem);
+}
+.sheet-body {
+  padding: clamp(10px, 2.4vw, 26px);
+}
+.card-text {
+  font-size: 1.25rem;
+  max-width: 58ch;
+  margin-top: 12px;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 22px;
+  min-height: 60px;
+}
+.lesson-foot {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: end;
+  gap: 14px;
+  padding-block: 4px 12px;
+}
+.speech {
+  align-self: center;
+  position: relative;
+  min-height: 2.9em;
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 14px 14px 14px 4px;
+  background: var(--paper);
+  line-height: 1.3;
+}
+.speech:empty {
+  visibility: hidden;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  align-self: center;
+}
+
+.tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.tool,
+.letter,
+.option {
+  background: var(--paper);
+  border: 2px solid var(--edge);
+  border-radius: 12px;
+  transition: transform 80ms;
+}
+.tool:hover,
+.letter:hover,
+.option:hover:enabled {
+  border-color: var(--lapis);
+}
+.tool:active,
+.letter:active,
+.option:active:enabled {
+  transform: translateY(2px);
+}
+.tool {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 58px;
+  height: 62px;
+  padding: 4px 10px;
+}
+.tool kbd {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+}
+.tool[aria-pressed="true"] {
+  background: var(--lapis-wash);
+  border-color: var(--lapis);
+  color: var(--lapis);
+}
+.tool:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.hinted {
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 3px var(--gold);
+}
+.letters {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 72px));
+  gap: 8px;
+  flex: 0 1 560px;
+}
+.letter {
+  min-height: 60px;
+  font-weight: 700;
+  font-size: 1.45rem;
+  padding: 0;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 10px 16px;
+  text-align: left;
+  line-height: 1.25;
+}
+.options.pictures .option {
+  min-height: 104px;
+  justify-content: center;
+  position: relative;
+}
+.options.pictures kbd {
+  position: absolute;
+  top: 9px;
+  left: 11px;
+}
+.option:disabled {
+  cursor: default;
+}
+.option.wrong {
+  border-color: var(--vermilion);
+  background: var(--vermilion-wash);
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+.option.correct {
+  border-color: var(--verdigris);
+  background: var(--verdigris-wash);
+}
+.question-art {
+  display: grid;
+  place-items: center;
+  min-height: 150px;
+}
+.question-staff {
+  max-width: 440px;
+  margin-inline: auto;
+}
+.art-word {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+.question-art .art-word {
+  font-size: 2.6rem;
+}
+
+.beats {
+  position: relative;
+  height: 34px;
+  margin-top: 8px;
+  border-radius: 8px;
+  background: var(--desk);
+  overflow: hidden;
+}
+.beats i {
+  position: absolute;
+  inset-block: 0;
+  background: var(--desk-2);
+  transition: width 0.2s ease-out;
+}
+.beats i.mine {
+  background: var(--verdigris);
+  opacity: 0.55;
+}
+.beats b {
+  position: absolute;
+  inset-block: 0;
+  padding: 4px 9px;
+  border-left: 2px solid var(--paper);
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.metronome {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 6px;
+}
+.metronome i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--edge);
+}
+.metronome i.on {
+  background: var(--verdigris);
+}
+.metronome.counting i.on {
+  background: var(--gold);
+}
+.tap-pad {
+  width: min(100%, 420px);
+  height: 104px;
+  border-radius: 18px;
+  background: var(--lapis);
+  color: var(--on-lapis);
+  box-shadow: 0 5px 0 var(--lapis-deep);
+  font: 600 2rem / 1 var(--display);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tap-pad.live {
+  background: var(--verdigris);
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--verdigris) 70%, #000);
+}
+.tap-pad:active {
+  transform: translateY(3px);
+}
+.tap-pad.hit span {
+  display: inline-block;
+  animation: land 0.2s ease-out;
+}
+
+.zoned {
+  position: relative;
+}
+.zones {
+  position: absolute;
+  inset: 0;
+}
+.zone {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 10px;
+  padding: 0;
+}
+.zone:hover {
+  background: color-mix(in srgb, var(--lapis) 13%, transparent);
+}
+.zone.hinted {
+  background: color-mix(in srgb, var(--gold) 22%, transparent);
+}
+
+.result {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 18px 0;
+  text-align: center;
+  font-size: 1.2rem;
+}
+.stars.big svg {
+  width: 72px;
+  height: 72px;
+}
+.stars.big svg.on:not(.pop) {
+  fill: none;
+  stroke: var(--ink-2);
+}
+.stars.big svg.pop {
+  animation: pop 0.45s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+@keyframes pop {
+  from {
+    transform: scale(0.3) rotate(-30deg);
+  }
+}
+.result-actions {
+  display: flex;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .lesson {
+    padding-inline: 10px;
+  }
+  .lesson-main {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+  .mascot {
+    width: 54px;
+  }
+  .lesson-foot {
+    grid-template-columns: auto 1fr;
+    position: sticky;
+    bottom: 0;
+    background: var(--desk);
+  }
+  .actions {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .actions > * {
+    flex: 1;
+  }
+  .options:not(.pictures) {
+    grid-template-columns: 1fr;
+  }
+  .letters {
+    gap: 5px;
+    flex-basis: 100%;
+  }
+  .stars.big svg {
+    width: 56px;
+    height: 56px;
+  }
+}
+/* In a frame that grows with its content, "the full window" would grow for ever. */
+.embedded .lesson {
+  min-height: 0;
+}
+/* Low windows, such as small laptops and frames on other sites. */
+@media (max-height: 640px) {
+  .lesson-main {
+    justify-content: flex-start;
+    padding-block: 6px;
+    gap: 10px;
+  }
+  .tap-pad {
+    height: 76px;
+  }
+}

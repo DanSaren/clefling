@@ -1,0 +1,147 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(18px, 4vw, 48px);
+  align-items: center;
+  margin-bottom: 44px;
+}
+.hero-text {
+  display: grid;
+  gap: 14px;
+}
+.hero-text p {
+  color: var(--ink-2);
+  font-size: 1.22rem;
+  max-width: 42ch;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.doodle {
+  padding: 14px 18px 10px;
+}
+.doodle-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+}
+
+.chapter {
+  margin-top: 34px;
+}
+.chapter header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  column-gap: 14px;
+}
+.chapter-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.path {
+  position: relative;
+}
+/* The buttons span note and title, laid over the engraved line. The first part
+   of the staff belongs to the clef: 4.2 staff spaces of 15 px, as in home.ts. */
+.path ol {
+  position: absolute;
+  inset: 0;
+  left: 63px;
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+}
+.path li {
+  display: grid;
+}
+.node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  padding: 0 4px 4px;
+  border-radius: 12px;
+}
+.path .staff {
+  padding-bottom: 66px;
+}
+.node-title {
+  font-weight: 700;
+  line-height: 1.12;
+  font-size: 1.02rem;
+  text-wrap: balance;
+}
+.node .stars,
+.node > .icon {
+  height: 20px;
+  align-items: center;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+.node:hover {
+  background: color-mix(in srgb, var(--lapis) 9%, transparent);
+}
+.node.locked .node-title {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.node.next {
+  background: color-mix(in srgb, var(--lapis) 12%, transparent);
+  box-shadow: 0 0 0 2px var(--lapis);
+}
+.node.next .node-title {
+  color: var(--lapis);
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    margin-bottom: 26px;
+  }
+}
+/* On a phone the line of music becomes a list. */
+@media (max-width: 760px) {
+  .chapter header {
+    grid-template-columns: 1fr auto;
+  }
+  .chapter header p {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .path .staff {
+    display: none;
+  }
+  .path ol {
+    position: static;
+    display: block;
+    margin-top: 10px;
+    background: var(--paper);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .path li + li {
+    border-top: 1px solid var(--edge);
+  }
+  .node,
+  .node.next {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    min-height: 54px;
+    padding: 8px 16px;
+    border-radius: 0;
+    box-shadow: none;
+    text-align: left;
+  }
+  .node .stars {
+    font-size: 1.15rem;
+  }
+}

@@ -1,0 +1,87 @@
+/* Colours are the pigments of a scriptorium: iron-gall ink, lapis, vermilion for
+   corrections, verdigris and gold. Names say what a colour is for elsewhere. */
+@font-face {
+  font-family: "Grenze Gotisch";
+  src: url("../assets/fonts/GrenzeGotisch.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("../assets/fonts/AlegreyaSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("../assets/fonts/AlegreyaSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --desk: #dfe7e6;
+  --desk-2: #cfdad9;
+  --paper: #fcfdfb;
+  --ink: #1b2440;
+  --ink-2: #505b76;
+  --staff-line: #6f7a94;
+  --edge: #b9c6c7;
+  --lapis: #2a4a98;
+  --lapis-deep: #1c3472;
+  --on-lapis: #ffffff;
+  --lapis-wash: #dde5f7;
+  --vermilion: #c93a22;
+  --vermilion-wash: #fbe3dd;
+  --verdigris: #17745f;
+  --verdigris-wash: #d6eee6;
+  --gold: #d6930f;
+  --shadow: 0 1px 0 #fff inset, 0 10px 30px -18px rgb(27 36 64 / 0.45);
+  --display: "Grenze Gotisch", "Alegreya Sans", Georgia, serif;
+  --text: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+  --radius: 14px;
+  --gutter: clamp(14px, 4vw, 36px);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --desk: #11172a;
+  --desk-2: #1a2238;
+  --paper: #1d2640;
+  --ink: #eef0f7;
+  --ink-2: #a9b3cc;
+  --staff-line: #8791ae;
+  --edge: #35405f;
+  --lapis: #9bb6ff;
+  --lapis-deep: #6f8fe8;
+  --on-lapis: #11172a;
+  --lapis-wash: #2a375d;
+  --vermilion: #ff8a75;
+  --vermilion-wash: #4a2a30;
+  --verdigris: #63d3b6;
+  --verdigris-wash: #1f4346;
+  --gold: #f2c04e;
+  --shadow: 0 10px 30px -18px rgb(0 0 0 / 0.8);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    color-scheme: dark;
+    --desk: #11172a;
+    --desk-2: #1a2238;
+    --paper: #1d2640;
+    --ink: #eef0f7;
+    --ink-2: #a9b3cc;
+    --staff-line: #8791ae;
+    --edge: #35405f;
+    --lapis: #9bb6ff;
+    --lapis-deep: #6f8fe8;
+    --on-lapis: #11172a;
+    --lapis-wash: #2a375d;
+    --vermilion: #ff8a75;
+    --vermilion-wash: #4a2a30;
+    --verdigris: #63d3b6;
+    --verdigris-wash: #1f4346;
+    --gold: #f2c04e;
+    --shadow: 0 10px 30px -18px rgb(0 0 0 / 0.8);
+  }
+}

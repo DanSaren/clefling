@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Clefling</title>
+  <rect width="512" height="512" rx="112" fill="#dfe7e6"/>
+  <g fill="#8d99ad"><path d="M0 146h512v7H0zM0 209h512v7H0zM0 272h512v7H0zM0 335h512v7H0zM0 398h512v7H0z"/></g>
+  <g transform="translate(64 44) scale(6)">
+    <path fill="#2a4a98" d="M31 21C25 28 13 33 13 45.500 13 55.500 21.500 61 32 61s19-5.500 19-15.500C51 34 40 30 35.500 20.500z"/>
+    <path fill="none" stroke="#2a4a98" stroke-width="4.600" stroke-linecap="round" d="M33 26C29 17 31 6 39 6.500c6 .4 7 8 1.500 9-3.500.6-5-3-2.500-4.800"/>
+    <ellipse cx="20.500" cy="43" rx="2.200" ry="4.800" transform="rotate(18 20.500 43)" fill="#fff" opacity=".35"/>
+    <circle cx="26.500" cy="45" r="4.600" fill="#fff"/><circle cx="38.500" cy="45" r="4.600" fill="#fff"/>
+    <circle cx="27.300" cy="45.400" r="2.300" fill="#11172a"/><circle cx="39.300" cy="45.400" r="2.300" fill="#11172a"/>
+    <path fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" d="M28.500 52.500c2 2.600 6 2.600 8 0"/>
+  </g>
+</svg>
