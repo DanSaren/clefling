@@ -81,6 +81,10 @@
   align-items: end;
   gap: 14px;
   padding-block: 4px 12px;
+  /* The way on stays in sight, however long the page above it is. */
+  position: sticky;
+  bottom: 0;
+  background: var(--desk);
 }
 .speech {
   align-self: center;
@@ -351,9 +355,6 @@
   }
   .lesson-foot {
     grid-template-columns: auto 1fr;
-    position: sticky;
-    bottom: 0;
-    background: var(--desk);
   }
   .actions {
     grid-column: 1 / -1;
