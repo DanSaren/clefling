@@ -13,6 +13,7 @@ function offline(): Plugin {
       const files = [
         './',
         './icon.svg',
+        './icon-192.png',
         './manifest.webmanifest',
         ...Object.keys(bundle)
           .filter((f) => f !== 'index.html')

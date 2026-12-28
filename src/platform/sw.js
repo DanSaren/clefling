@@ -27,5 +27,5 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
   if (request.mode === 'navigate') {
     event.respondWith(fetch(request).catch(() => caches.match('./', { ignoreSearch: true })));
-  } else event.respondWith(caches.match(request).then((hit) => hit ?? fetch(request)));
+  } else event.respondWith(caches.match(request).then((hit) => hit ?? fetch(request).catch(() => Response.error())));
 });
