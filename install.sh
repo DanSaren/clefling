@@ -44,6 +44,8 @@ if [ "\${1:-}" = --uninstall ]; then
   echo "Clefling is removed. Your progress stays in $DATA/io.github.dansaren.clefling"
   exit 0
 fi
+# The bundled audio plugins are only found when the package knows where it is.
+export APPDIR="$APP"
 exec "$APP/AppRun" "\$@"
 EOF
 chmod +x "$BIN/clefling"
