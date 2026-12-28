@@ -163,6 +163,9 @@ const pages: Part = async (browser, url) => {
     'set/alto-read-staff-some',
     'lesson/nonsense',
     'nowhere',
+    'song/unknown',
+    'set/x-y-z-w',
+    '%E0%A4%A',
   ];
   for (const width of [340, 768, 1280]) {
     await page.setViewport({ width, height: 700 });

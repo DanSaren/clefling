@@ -40,6 +40,16 @@ const SESSIONS: Readonly<Record<string, (argument: string) => Session | null>> =
   },
 };
 
+/** Addresses can be typed, old or damaged. Whatever cannot be opened leads home. */
+function resolve(hash: string): { name: string; argument: string; session: Session | null } {
+  try {
+    const [name = '', argument = ''] = decodeURIComponent(hash.replace(/^#\/?/, '')).split('/');
+    return { name, argument, session: SESSIONS[name]?.(argument) ?? null };
+  } catch {
+    return { name: '', argument: '', session: null };
+  }
+}
+
 export function startApp(root: HTMLElement): void {
   const outlet = h('div', { class: 'outlet' });
   const streak = h('a', { class: 'streak', href: '#/progress' });
@@ -90,11 +100,9 @@ export function startApp(root: HTMLElement): void {
     scope.close();
     scope = new Scope();
     outlet.textContent = '';
-    const [name = '', argument = ''] = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/');
-    const make = SESSIONS[name];
-    const session = make?.(argument) ?? null;
+    const { name, argument, session } = resolve(location.hash);
     root.classList.toggle('in-session', !!session);
-    if (session) lessonScreen(session, () => make?.(argument) as Session)(outlet, scope);
+    if (session) lessonScreen(session, () => SESSIONS[name]?.(argument) as Session)(outlet, scope);
     else {
       const tab = TABS.find((t) => t.path === name) ?? (TABS[0] as (typeof TABS)[number]);
       links.forEach((a, i) => (TABS[i] === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
